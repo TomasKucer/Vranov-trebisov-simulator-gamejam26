@@ -1,0 +1,38 @@
+[gd_resource type="Theme" format=3 uid="uid://b6h67owigyg1i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bie78"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cu6no"]
+bg_color = Color(0, 0.48861587, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtpfm"]
+bg_color = Color(0, 0.4509804, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xw3w"]
+bg_color = Color(0, 0.549889, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mrpy1"]
+bg_color = Color(0.17641908, 0.17641911, 0.17641899, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[resource]
+Button/styles/focus = SubResource("StyleBoxEmpty_bie78")
+Button/styles/hover = SubResource("StyleBoxFlat_cu6no")
+Button/styles/normal = SubResource("StyleBoxFlat_rtpfm")
+Button/styles/pressed = SubResource("StyleBoxFlat_3xw3w")
+Panel/styles/panel = SubResource("StyleBoxFlat_mrpy1")

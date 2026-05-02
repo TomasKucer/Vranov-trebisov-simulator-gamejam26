@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://wtrdg3yif1ol"]
+
+[ext_resource type="Script" uid="uid://c7dq2htu4dsd" path="res://Scripts/game/game_handler.gd" id="1_25x2d"]
+[ext_resource type="PackedScene" uid="uid://ddq44p23mahc7" path="res://Scenes/game/main_menu.tscn" id="1_viujc"]
+
+[sub_resource type="Environment" id="Environment_f5inx"]
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.55, 0.62, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.05
+
+[node name="GameHandler" type="Node" unique_id=649078732]
+script = ExtResource("1_25x2d")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2116907613]
+environment = SubResource("Environment_f5inx")
+
+[node name="MainMenu" parent="." unique_id=1431031542 instance=ExtResource("1_viujc")]

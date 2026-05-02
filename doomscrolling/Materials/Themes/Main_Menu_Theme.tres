@@ -1,0 +1,28 @@
+[gd_resource type="Theme" format=3 uid="uid://ctqgs5qw4l05r"]
+
+[ext_resource type="FontFile" uid="uid://co4vatk7veabe" path="res://utils/fonts/Jost.woff" id="1_7of8t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ym3kr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_64rhe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v4wch"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ih4pb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mgrgk"]
+
+[resource]
+Button/colors/font_color = Color(0.86323947, 0.86323947, 0.86323947, 1)
+Button/colors/font_hover_color = Color(0.9413647, 0.9413647, 0.94136465, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 24
+Button/fonts/font = ExtResource("1_7of8t")
+Button/styles/disabled = SubResource("StyleBoxEmpty_ym3kr")
+Button/styles/focus = SubResource("StyleBoxEmpty_64rhe")
+Button/styles/hover = SubResource("StyleBoxEmpty_v4wch")
+Button/styles/normal = SubResource("StyleBoxEmpty_ih4pb")
+Button/styles/pressed = SubResource("StyleBoxEmpty_mgrgk")
+Label/colors/font_color = Color(0.9007047, 0.90070456, 0.90070474, 1)
+Label/font_sizes/font_size = 25
+Label/fonts/font = ExtResource("1_7of8t")

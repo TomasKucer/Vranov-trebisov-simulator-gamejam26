@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c7wyfbhgepvw6"]
+
+[ext_resource type="Script" uid="uid://blj1qp78yj8hj" path="res://Scripts/enemies/goblin.gd" id="1_goblin_script"]
+[ext_resource type="PackedScene" uid="uid://hfsk41hbf1q8" path="res://Models/Kermit.glb" id="2_kermit"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_goblin"]
+radius = 0.4
+height = 1.6
+
+[node name="Goblin" type="CharacterBody3D" unique_id=990888398]
+collision_layer = 4
+script = ExtResource("1_goblin_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=495046002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_goblin")
+
+[node name="ModelRoot" type="Node3D" parent="." unique_id=1639300699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07395271, -4.3141537, -0.637811)
+
+[node name="Kermit" parent="ModelRoot" unique_id=539724761 instance=ExtResource("2_kermit")]
+transform = Transform3D(-0.4, 0, -3.4969112e-08, 0, 0.4, 0, 3.4969112e-08, 0, -0.4, 0, 4.304, 0)

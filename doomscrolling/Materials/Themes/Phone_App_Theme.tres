@@ -1,0 +1,38 @@
+[gd_resource type="Theme" format=3 uid="uid://c60hcdm23vw8c"]
+
+[ext_resource type="FontFile" uid="uid://co4vatk7veabe" path="res://utils/fonts/Jost.woff" id="1_8q1er"]
+[ext_resource type="FontFile" uid="uid://c1rg00bisia1h" path="res://utils/fonts/Jost-Medium.ttf" id="2_c182h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8q1er"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c182h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5jdy2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i56oj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fa0s0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lo65e"]
+bg_color = Color(0.07815645, 0.078156464, 0.078156404, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[resource]
+Button/font_sizes/font_size = 12
+Button/fonts/font = ExtResource("1_8q1er")
+Button/styles/disabled = SubResource("StyleBoxEmpty_8q1er")
+Button/styles/focus = SubResource("StyleBoxEmpty_c182h")
+Button/styles/hover = SubResource("StyleBoxEmpty_5jdy2")
+Button/styles/normal = SubResource("StyleBoxEmpty_i56oj")
+Button/styles/pressed = SubResource("StyleBoxEmpty_fa0s0")
+Label/font_sizes/font_size = 14
+Label/fonts/font = ExtResource("2_c182h")
+Panel/styles/panel = SubResource("StyleBoxFlat_lo65e")
+RichTextLabel/colors/default_color = Color(0.8235294, 0.6666667, 0.39215687, 1)
+RichTextLabel/font_sizes/bold_font_size = 13
+RichTextLabel/font_sizes/normal_font_size = 11
+RichTextLabel/fonts/bold_font = ExtResource("2_c182h")
+RichTextLabel/fonts/normal_font = ExtResource("1_8q1er")

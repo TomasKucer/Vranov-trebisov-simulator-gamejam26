@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://cn0r8hn4gsog6"]
+
+[ext_resource type="Script" uid="uid://0qd4jc3sfb77" path="res://Scripts/player/player.gd" id="1_767mn"]
+[ext_resource type="AudioStream" uid="uid://dfs2vna2hqmf4" path="res://Audio/sound_effects/denied.wav" id="2_ef8xb"]
+[ext_resource type="AudioStream" uid="uid://moknguj6d41c" path="res://Audio/footsteps/Step1.wav" id="2_ig64l"]
+[ext_resource type="AudioStream" uid="uid://0f73h610435i" path="res://Audio/footsteps/Step2.wav" id="3_767mn"]
+[ext_resource type="AudioStream" uid="uid://cm4jbvft45vww" path="res://Audio/footsteps/Step3.wav" id="4_ef8xb"]
+[ext_resource type="AudioStream" uid="uid://bu1xpbqjkib6g" path="res://Audio/footsteps/Step4.wav" id="5_ha5f5"]
+[ext_resource type="AudioStream" uid="uid://hm7eyhsoll6a" path="res://Audio/footsteps/Step5.wav" id="6_llr7j"]
+[ext_resource type="AudioStream" uid="uid://f20jqyagdurs" path="res://Audio/footsteps/Step6.wav" id="7_l8ykr"]
+[ext_resource type="AudioStream" uid="uid://b72mvof8r0qu0" path="res://Audio/footsteps/Step7.wav" id="8_bxvyd"]
+[ext_resource type="AudioStream" uid="uid://eqwghk78re2e" path="res://Audio/footsteps/Step8.wav" id="9_io1nk"]
+[ext_resource type="PackedScene" uid="uid://c3ty1e4kcabt4" path="res://Scenes/game/player_hud.tscn" id="10_767mn"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lq2ly"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sjqwj"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_y3lkq"]
+streams_count = 8
+stream_0/stream = ExtResource("2_ig64l")
+stream_1/stream = ExtResource("3_767mn")
+stream_2/stream = ExtResource("4_ef8xb")
+stream_3/stream = ExtResource("5_ha5f5")
+stream_4/stream = ExtResource("6_llr7j")
+stream_5/stream = ExtResource("7_l8ykr")
+stream_6/stream = ExtResource("8_bxvyd")
+stream_7/stream = ExtResource("9_io1nk")
+
+[node name="Player" type="CharacterBody3D" unique_id=1246951853]
+collision_layer = 2
+collision_mask = 1023
+script = ExtResource("1_767mn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1452062965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_lq2ly")
+
+[node name="Model" type="Node3D" parent="." unique_id=1589370567]
+unique_name_in_owner = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Model" unique_id=526178260]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_sjqwj")
+
+[node name="Head" type="Node3D" parent="." unique_id=1312993329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=2044240159]
+cull_mask = 1048573
+
+[node name="Accepted" type="AudioStreamPlayer" parent="Head" unique_id=1648063216]
+
+[node name="Denied" type="AudioStreamPlayer" parent="Head" unique_id=358842226]
+stream = ExtResource("2_ef8xb")
+volume_db = -10.0
+
+[node name="FootstepAudio3D" type="AudioStreamPlayer3D" parent="." unique_id=1755390280]
+stream = SubResource("AudioStreamRandomizer_y3lkq")
+
+[node name="PlayerHud" parent="." unique_id=2087011216 instance=ExtResource("10_767mn")]

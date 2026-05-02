@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://ddq44p23mahc7"]
+
+[ext_resource type="Theme" uid="uid://ctqgs5qw4l05r" path="res://Materials/Themes/Main_Menu_Theme.tres" id="1_5mo3g"]
+[ext_resource type="Script" uid="uid://ckqp28g0u1jiq" path="res://Scripts/game/main_menu.gd" id="2_e0asb"]
+
+[node name="MainMenu" type="Control" unique_id=1431031542]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_5mo3g")
+script = ExtResource("2_e0asb")
+
+[node name="MainPanel" type="Panel" parent="." unique_id=1149348196]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -110.0
+offset_right = 130.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NewGame" type="Button" parent="MainPanel" unique_id=1193970104]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 245.0
+offset_bottom = 60.0
+text = "New Game"
+
+[node name="LoadGame" type="Button" parent="MainPanel" unique_id=75640301]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 65.0
+offset_right = 245.0
+offset_bottom = 110.0
+disabled = true
+text = "Load Game"
+
+[node name="Settings" type="Button" parent="MainPanel" unique_id=317347929]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 115.0
+offset_right = 245.0
+offset_bottom = 160.0
+text = "Settings"
+
+[node name="Exit" type="Button" parent="MainPanel" unique_id=1824524662]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 210.0
+offset_right = 245.0
+offset_bottom = 255.0
+text = "Exit"
+
+[node name="SettingsPanel" type="Panel" parent="." unique_id=697798127]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="SettingsPanel" unique_id=235216064]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 55.0
+offset_bottom = 55.0
+
+[node name="Back" type="Button" parent="SettingsPanel" unique_id=637958783]
+layout_mode = 0
+offset_left = 525.0
+offset_top = 10.0
+offset_right = 590.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 18
+text = "<- Back"
+
+[node name="Label" type="Label" parent="SettingsPanel" unique_id=260292559]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -65.0
+offset_top = 10.0
+offset_right = 65.0
+offset_bottom = 50.0
+grow_horizontal = 2
+text = "Settings"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="MainPanel/NewGame" to="." method="_new_game_pressed"]
+[connection signal="pressed" from="MainPanel/LoadGame" to="." method="_load_game_pressed"]
+[connection signal="pressed" from="MainPanel/Settings" to="." method="_settings_pressed"]
+[connection signal="pressed" from="MainPanel/Exit" to="." method="_exit_pressed"]
+[connection signal="pressed" from="SettingsPanel/Back" to="." method="_back_pressed"]

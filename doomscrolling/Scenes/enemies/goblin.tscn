@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://wldtxn8i8h03"]
+
+[ext_resource type="Script" uid="uid://blj1qp78yj8hj" path="res://Scripts/enemies/goblin.gd" id="1_goblin_script"]
+[ext_resource type="PackedScene" uid="uid://dskn5h3x4reva" path="res://Models/John_pork.glb" id="2_john_pork"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_goblin"]
+radius = 0.4
+height = 1.6
+
+[node name="Goblin" type="CharacterBody3D" unique_id=386523141]
+collision_layer = 4
+script = ExtResource("1_goblin_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2085049181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_goblin")
+
+[node name="ModelRoot" type="Node3D" parent="." unique_id=1376958357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023158936, -0.02867508, -0.3282179)
+
+[node name="JohnPork" parent="ModelRoot" unique_id=1458578104 instance=ExtResource("2_john_pork")]
+transform = Transform3D(-0.3, 0, -2.6226834e-08, 0, 0.3, 0, 2.6226834e-08, 0, -0.3, 0, 0.06985474, 0)

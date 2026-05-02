@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://btmk6d5ykou8h"]
+
+[ext_resource type="Script" uid="uid://cvf5nbhc7o8i1" path="res://Scripts/turrets/turret.gd" id="1_turret"]
+[ext_resource type="PackedScene" uid="uid://bmibevo27rka0" path="res://Models/Turret_base.glb" id="2_turret_base"]
+[ext_resource type="PackedScene" uid="uid://bb5gvqev337jk" path="res://Models/Turret_head.glb" id="3_turret_head"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_base"]
+height = 0.7
+radius = 0.45
+
+[node name="Turret" type="StaticBody3D" unique_id=612508972]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.14225888, 0)
+collision_mask = 0
+script = ExtResource("1_turret")
+
+[node name="BaseModelRoot" type="Node3D" parent="." unique_id=1674191757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007812457, -0.5856142, 0.27500015)
+
+[node name="TurretBaseModel" parent="BaseModelRoot" unique_id=706997651 instance=ExtResource("2_turret_base")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31861472, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=878463718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("CylinderShape3D_base")
+
+[node name="Head" type="Node3D" parent="." unique_id=2052294352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="HeadModelRoot" type="Node3D" parent="Head" unique_id=1083386226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.41993445, -0.11704542)
+
+[node name="TurretHeadModel" parent="Head/HeadModelRoot" unique_id=1260172350 instance=ExtResource("3_turret_head")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.31861472, 0)
+
+[node name="WarningLight" type="OmniLight3D" parent="Head" unique_id=1086256016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+light_color = Color(1, 0.3, 0.2, 1)
+light_energy = 2.0
+
+[node name="BarrelTip" type="Marker3D" parent="Head" unique_id=722016069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.7)
+
+[node name="MuzzleLight" type="OmniLight3D" parent="Head/BarrelTip" unique_id=262819466]
+light_color = Color(1, 0.75, 0.3, 1)
+light_energy = 0.0
+omni_range = 3.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Head" unique_id=895885346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.4)
+target_position = Vector3(0, 0, -15)
+collision_mask = 5

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://d4jjd3qtpcra3"]
+
+[ext_resource type="PackedScene" uid="uid://qyus681eiweq" path="res://Models/Mapfull2.glb" id="1_map"]
+[ext_resource type="Script" uid="uid://cyu613xi757av" path="res://Scripts/game/room.gd" id="2_room_script"]
+
+[node name="Room" type="Node3D" unique_id=191821891]
+script = ExtResource("2_room_script")
+map_scale = 2.5
+
+[node name="Room_1" parent="." unique_id=1770135784 instance=ExtResource("1_map")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 0)
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=235506377]
+transform = Transform3D(0.866, 0.25, -0.433, 0, 0.866, 0.5, 0.5, -0.433, 0.75, 0, 6, 0)
+light_color = Color(0.92, 0.94, 1, 1)
+light_energy = 0.6
+shadow_enabled = true
+
+[node name="CeilingLight" type="OmniLight3D" parent="." unique_id=1035174561]
+transform = Transform3D(1, 0, 0, 0, -0.9999985, 0.0017453742, 0, -0.0017453742, -0.9999985, -5.4848766, 2.6014125, -4.3261557)
+rotation_order = 0
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 1.8
+omni_range = 10.0
+
+[node name="FillLight" type="OmniLight3D" parent="CeilingLight" unique_id=844411679]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 6.7072864, 1.5754089, 1.00175)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.7
+omni_range = 16.863
+omni_attenuation = 0.068
+
+[node name="FillLight" type="OmniLight3D" parent="CeilingLight/FillLight" unique_id=1942826346]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -6.26731, -0.6491424, -6.8397746)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.7
+omni_range = 4.073
+omni_attenuation = 0.068
+
+[node name="FillLight" type="OmniLight3D" parent="." unique_id=1785989592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.870716, 1.5630724, -6.066614)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.7
+omni_range = 4.073
+omni_attenuation = 0.068
+
+[node name="FillLight" type="OmniLight3D" parent="FillLight" unique_id=389403384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00630188, 0.19187641, 10.707991)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.7
+omni_range = 10.87
+omni_attenuation = 0.068
+
+[node name="FillLight" type="OmniLight3D" parent="FillLight/FillLight" unique_id=967841022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.209573, 0.40043473, 1.0410156)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.7
+omni_range = 4.073
+omni_attenuation = 0.068
+
+[node name="FillLight" type="OmniLight3D" parent="FillLight/FillLight/FillLight" unique_id=1827507870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.870716, -1.1773486, -1.8274527)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.7
+omni_range = 5.698
+omni_attenuation = 0.068
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=2063355779]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -4.750741, 0.5331125, -1.1746049)
+
+[node name="GoblinSpawn1" type="Marker3D" parent="." unique_id=1309079772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6439385, 1.1323076, 6.2473807)
+
+[node name="GoblinSpawn2" type="Marker3D" parent="." unique_id=2146826194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0230653, 1, -5.9488487)
+
+[node name="GoblinSpawn3" type="Marker3D" parent="." unique_id=581368303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4753761, 0.7440554, 7.212034)

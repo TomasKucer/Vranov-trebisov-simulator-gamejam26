@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/effects/animated_screen.gd" id="1_screen_script"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_screen"]
+size = Vector2(1, 0.6)
+
+[node name="ScreenOverlay" type="MeshInstance3D"]
+mesh = SubResource("QuadMesh_screen")
+cast_shadow = 0
+script = ExtResource("1_screen_script")
+surface_index = 0
+color_a = Color(0.12, 0.55, 1, 1)
+color_b = Color(1, 0.45, 0.2, 1)
+emission_energy = 5.0
+time_scale = 1.0
+scroll_speed = 0.4
+scanline_strength = 0.35
+noise_strength = 0.12
+band_count = 10.0
+block_count = 7.0

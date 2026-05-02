@@ -1,0 +1,50 @@
+[gd_resource type="Theme" format=3 uid="uid://bgb85lfkmws41"]
+
+[ext_resource type="FontFile" uid="uid://co4vatk7veabe" path="res://utils/fonts/Jost.woff" id="1_8agas"]
+[ext_resource type="FontFile" uid="uid://c1rg00bisia1h" path="res://utils/fonts/Jost-Medium.ttf" id="2_agwws"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_warw0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8agas"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1eufd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8sn2d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rmk4o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_warw0"]
+bg_color = Color(0.0980392, 0.0980392, 0.0980392, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.0768358, 0.0768358, 0.0768357, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 4
+shadow_color = Color(0.0196078, 0.0196078, 0.0196078, 0.686275)
+shadow_size = 10
+anti_aliasing_size = 2.0
+
+[resource]
+Button/colors/font_focus_color = Color(0.87451, 0.87451, 0.87451, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/font_sizes/font_size = 34
+Button/fonts/font = ExtResource("1_8agas")
+Button/styles/disabled = SubResource("StyleBoxEmpty_warw0")
+Button/styles/focus = SubResource("StyleBoxEmpty_8agas")
+Button/styles/hover = SubResource("StyleBoxEmpty_1eufd")
+Button/styles/normal = SubResource("StyleBoxEmpty_8sn2d")
+Button/styles/pressed = SubResource("StyleBoxEmpty_rmk4o")
+Label/font_sizes/font_size = 34
+Label/fonts/font = ExtResource("1_8agas")
+Panel/styles/panel = SubResource("StyleBoxFlat_warw0")
+RichTextLabel/font_sizes/bold_font_size = 24
+RichTextLabel/font_sizes/normal_font_size = 20
+RichTextLabel/fonts/bold_font = ExtResource("2_agwws")
+RichTextLabel/fonts/normal_font = ExtResource("1_8agas")

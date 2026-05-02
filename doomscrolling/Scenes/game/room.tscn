@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://djtwln1lvltdr"]
+
+[ext_resource type="PackedScene" path="res://Models/MAP1FINAL.glb" id="1_map"]
+[ext_resource type="Script" uid="uid://cyu613xi757av" path="res://Scripts/game/room.gd" id="2_room_script"]
+
+[node name="Room" type="Node3D" unique_id=140464926]
+script = ExtResource("2_room_script")
+debug_print_mesh_names = true
+
+[node name="Room_1" parent="." unique_id=337501133 instance=ExtResource("1_map")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.095142365, 0.12706375, -1.0010753)
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=618285877]
+transform = Transform3D(0.866, 0.25, -0.433, 0, 0.866, 0.5, 0.5, -0.433, 0.75, 0, 6, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 0.7
+shadow_enabled = true
+
+[node name="CeilingLight" type="OmniLight3D" parent="." unique_id=1644485789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.371549, 3.3083942, -0.34551346)
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 2.0
+omni_range = 10.0
+
+[node name="FillLight" type="OmniLight3D" parent="." unique_id=1627861091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3593409, 4.0621195, -0.6595268)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.8
+omni_range = 8.18
+omni_attenuation = -0.615
+
+[node name="FillLight" type="OmniLight3D" parent="FillLight" unique_id=1996308986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3593409, 42.494396, -0.6595268)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.8
+omni_range = 120.081
+omni_attenuation = 0.13
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=965823874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6718546, 1.2937644, 1.3511244)
+
+[node name="GoblinSpawn1" type="Marker3D" parent="." unique_id=1596285894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1940095, 0.9551027, 3.5775144)
+
+[node name="GoblinSpawn2" type="Marker3D" parent="." unique_id=1041515442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4325664, 0.3868587, -6.338785)
+
+[node name="GoblinSpawn3" type="Marker3D" parent="." unique_id=1893907011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6493154, 0.70869637, -5.553256)

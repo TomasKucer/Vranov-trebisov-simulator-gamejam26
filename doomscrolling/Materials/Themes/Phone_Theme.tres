@@ -1,0 +1,15 @@
+[gd_resource type="Theme" format=3 uid="uid://dypltbjg7ad3q"]
+
+[ext_resource type="FontFile" uid="uid://c1rg00bisia1h" path="res://utils/fonts/Jost-Medium.ttf" id="1_aclh2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7bdn"]
+bg_color = Color(6.738305e-07, 0.5308095, 0.5858864, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxFlat_p7bdn")
+RichTextLabel/font_sizes/normal_font_size = 34
+RichTextLabel/fonts/normal_font = ExtResource("1_aclh2")

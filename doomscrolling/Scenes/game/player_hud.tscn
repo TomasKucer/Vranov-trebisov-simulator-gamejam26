@@ -1,0 +1,798 @@
+[gd_scene format=3 uid="uid://c3ty1e4kcabt4"]
+
+[ext_resource type="Script" uid="uid://pesdextx60bv" path="res://Scripts/player/player_hud.gd" id="1_oba1v"]
+[ext_resource type="Theme" uid="uid://4t3ynfpde72e" path="res://Materials/Themes/Phone_Case_Theme.tres" id="2_4cusr"]
+[ext_resource type="Theme" uid="uid://dypltbjg7ad3q" path="res://Materials/Themes/Phone_Theme.tres" id="2_34w06"]
+[ext_resource type="Theme" uid="uid://bgb85lfkmws41" path="res://Materials/Themes/main_menu_page_bg_theme.tres" id="3_oba1v"]
+[ext_resource type="Shader" uid="uid://cm0mpvrqqw35k" path="res://Materials/Shaders/player_blur.gdshader" id="4_4cusr"]
+[ext_resource type="Theme" uid="uid://c60hcdm23vw8c" path="res://Materials/Themes/Phone_App_Theme.tres" id="4_707eb"]
+[ext_resource type="Theme" uid="uid://b6h67owigyg1i" path="res://Materials/Themes/Phone_App_Override.tres" id="5_tmof4"]
+[ext_resource type="FontFile" uid="uid://co4vatk7veabe" path="res://utils/fonts/Jost.woff" id="6_xciiq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oba1v"]
+shader = ExtResource("4_4cusr")
+shader_parameter/blur_strength = 1.0
+shader_parameter/desaturate = 0.0
+
+[node name="PlayerHud" type="Control" unique_id=2087011216]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_oba1v")
+
+[node name="Phone" type="Control" parent="." unique_id=145379433]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PhoneCase" type="Panel" parent="Phone" unique_id=1104836766]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -450.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_4cusr")
+
+[node name="PhoneDisplay" type="Panel" parent="Phone/PhoneCase" unique_id=1873947592]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 293.0
+offset_bottom = 443.0
+theme = ExtResource("2_34w06")
+
+[node name="Timer" type="RichTextLabel" parent="Phone/PhoneCase/PhoneDisplay" unique_id=182650246]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 26.0
+offset_right = 100.0
+offset_bottom = 126.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "00:00"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AppStoreTEMP" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=1446883638]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 166.0
+offset_right = 90.0
+offset_bottom = 240.0
+text = "Apps"
+
+[node name="AppStore" type="TextureButton" parent="Phone/PhoneCase/PhoneDisplay" unique_id=802386905]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 166.0
+offset_right = 90.0
+offset_bottom = 240.0
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PhoneStoreTEMP" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=1661194122]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 166.0
+offset_right = 180.0
+offset_bottom = 240.0
+text = "Phones"
+
+[node name="PhoneStore" type="TextureButton" parent="Phone/PhoneCase/PhoneDisplay" unique_id=760720034]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 166.0
+offset_right = 180.0
+offset_bottom = 240.0
+stretch_mode = 5
+
+[node name="CryptoValletTEMP" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=1273737837]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 166.0
+offset_right = 270.0
+offset_bottom = 240.0
+text = "Crypto"
+
+[node name="CryptoVallet" type="TextureButton" parent="Phone/PhoneCase/PhoneDisplay" unique_id=2055530031]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 166.0
+offset_right = 270.0
+offset_bottom = 240.0
+stretch_mode = 5
+
+[node name="FakeBookTEMP" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=1892185269]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 256.0
+offset_right = 90.0
+offset_bottom = 330.0
+text = "FB"
+
+[node name="FakeBook" type="TextureButton" parent="Phone/PhoneCase/PhoneDisplay" unique_id=974768003]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 256.0
+offset_right = 90.0
+offset_bottom = 330.0
+stretch_mode = 5
+
+[node name="LockedFB" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=238833786]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 256.0
+offset_right = 90.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+text = "Locked"
+
+[node name="YoutubeLongsTEMP" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=845298662]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 256.0
+offset_right = 180.0
+offset_bottom = 330.0
+text = "YT"
+
+[node name="YoutubeLongs" type="TextureButton" parent="Phone/PhoneCase/PhoneDisplay" unique_id=649665764]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 256.0
+offset_right = 180.0
+offset_bottom = 330.0
+stretch_mode = 5
+
+[node name="LockedYT" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=430697629]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 256.0
+offset_right = 180.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+text = "Locked"
+
+[node name="InstantGramTEMP" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=131988091]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 256.0
+offset_right = 270.0
+offset_bottom = 330.0
+text = "IG"
+
+[node name="InstantGram" type="TextureButton" parent="Phone/PhoneCase/PhoneDisplay" unique_id=865705009]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 256.0
+offset_right = 270.0
+offset_bottom = 330.0
+stretch_mode = 5
+
+[node name="LockedIG" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=1933336225]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 256.0
+offset_right = 270.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+text = "Locked"
+
+[node name="TikTakTEMP" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=1088226505]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 346.0
+offset_right = 90.0
+offset_bottom = 420.0
+text = "TT"
+
+[node name="TikTak" type="TextureButton" parent="Phone/PhoneCase/PhoneDisplay" unique_id=544067164]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 346.0
+offset_right = 90.0
+offset_bottom = 420.0
+stretch_mode = 5
+
+[node name="LockedTT" type="Button" parent="Phone/PhoneCase/PhoneDisplay" unique_id=2094712756]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 346.0
+offset_right = 90.0
+offset_bottom = 420.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+text = "Locked"
+
+[node name="TextureButton8" type="TextureButton" parent="Phone/PhoneCase/PhoneDisplay" unique_id=1015737351]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 346.0
+offset_right = 180.0
+offset_bottom = 420.0
+stretch_mode = 5
+
+[node name="TextureButton9" type="TextureButton" parent="Phone/PhoneCase/PhoneDisplay" unique_id=1360527079]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 346.0
+offset_right = 270.0
+offset_bottom = 420.0
+stretch_mode = 5
+
+[node name="Apps" type="Panel" parent="Phone/PhoneCase" unique_id=636660775]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 293.0
+offset_bottom = 443.0
+theme = ExtResource("4_707eb")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/Apps" unique_id=853267398]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 5.0
+offset_right = 50.0
+offset_bottom = 28.0
+grow_horizontal = 2
+text = "App Store"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Phone/PhoneCase/Apps" unique_id=814994532]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 5.0
+offset_right = 281.0
+offset_bottom = 25.0
+text = "Close"
+
+[node name="FB" type="Panel" parent="Phone/PhoneCase/Apps" unique_id=708128783]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 55.0
+offset_right = 271.0
+offset_bottom = 95.0
+theme = ExtResource("5_tmof4")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/Apps/FB" unique_id=2027501717]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 110.0
+offset_bottom = 35.0
+text = "FakeBook"
+vertical_alignment = 1
+
+[node name="PriceFB" type="Label" parent="Phone/PhoneCase/Apps/FB" unique_id=612575748]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 5.0
+offset_right = 186.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.8627451, 0, 1)
+theme_override_fonts/font = ExtResource("6_xciiq")
+theme_override_font_sizes/font_size = 10
+text = "Price: FREE"
+vertical_alignment = 1
+
+[node name="PurchaseFB" type="Button" parent="Phone/PhoneCase/Apps/FB" unique_id=1612952666]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 5.0
+offset_right = 251.0
+offset_bottom = 35.0
+theme = ExtResource("5_tmof4")
+text = "Purchase"
+
+[node name="YT" type="Panel" parent="Phone/PhoneCase/Apps" unique_id=1241275551]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 105.0
+offset_right = 271.0
+offset_bottom = 145.0
+theme = ExtResource("5_tmof4")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/Apps/YT" unique_id=1144590085]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 110.0
+offset_bottom = 35.0
+text = "Youtube Longs"
+vertical_alignment = 1
+
+[node name="PriceYT" type="Label" parent="Phone/PhoneCase/Apps/YT" unique_id=1323276185]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 5.0
+offset_right = 186.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.8627451, 0, 1)
+theme_override_fonts/font = ExtResource("6_xciiq")
+theme_override_font_sizes/font_size = 10
+text = "Price: 1 DC"
+vertical_alignment = 1
+
+[node name="PurchaseYT" type="Button" parent="Phone/PhoneCase/Apps/YT" unique_id=1759111013]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 5.0
+offset_right = 251.0
+offset_bottom = 35.0
+theme = ExtResource("5_tmof4")
+text = "Purchase"
+
+[node name="IG" type="Panel" parent="Phone/PhoneCase/Apps" unique_id=1868503377]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 155.0
+offset_right = 271.0
+offset_bottom = 195.0
+theme = ExtResource("5_tmof4")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/Apps/IG" unique_id=384417294]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 110.0
+offset_bottom = 35.0
+text = "InstantGram"
+vertical_alignment = 1
+
+[node name="PriceIG" type="Label" parent="Phone/PhoneCase/Apps/IG" unique_id=1769202019]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 5.0
+offset_right = 186.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.8627451, 0, 1)
+theme_override_fonts/font = ExtResource("6_xciiq")
+theme_override_font_sizes/font_size = 10
+text = "Price: 5 DC"
+vertical_alignment = 1
+
+[node name="PurchaseIG" type="Button" parent="Phone/PhoneCase/Apps/IG" unique_id=2014360705]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 5.0
+offset_right = 251.0
+offset_bottom = 35.0
+theme = ExtResource("5_tmof4")
+text = "Purchase"
+
+[node name="TT" type="Panel" parent="Phone/PhoneCase/Apps" unique_id=1347879739]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 205.0
+offset_right = 271.0
+offset_bottom = 245.0
+theme = ExtResource("5_tmof4")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/Apps/TT" unique_id=2057960560]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 110.0
+offset_bottom = 35.0
+text = "TikTak"
+vertical_alignment = 1
+
+[node name="PriceTT" type="Label" parent="Phone/PhoneCase/Apps/TT" unique_id=2059219762]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 5.0
+offset_right = 186.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.8627451, 0, 1)
+theme_override_fonts/font = ExtResource("6_xciiq")
+theme_override_font_sizes/font_size = 10
+text = "Price: 20 DC"
+vertical_alignment = 1
+
+[node name="PurchaseTT" type="Button" parent="Phone/PhoneCase/Apps/TT" unique_id=1658976536]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 5.0
+offset_right = 251.0
+offset_bottom = 35.0
+theme = ExtResource("5_tmof4")
+text = "Purchase"
+
+[node name="Phones" type="Panel" parent="Phone/PhoneCase" unique_id=216440921]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 293.0
+offset_bottom = 443.0
+theme = ExtResource("4_707eb")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/Phones" unique_id=690026503]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 5.0
+offset_right = 50.0
+offset_bottom = 28.0
+grow_horizontal = 2
+text = "Phone Store"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Phone/PhoneCase/Phones" unique_id=156494415]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 5.0
+offset_right = 281.0
+offset_bottom = 25.0
+text = "Close"
+
+[node name="Internet" type="Panel" parent="Phone/PhoneCase/Phones" unique_id=1565370708]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 55.0
+offset_right = 271.0
+offset_bottom = 110.0
+theme = ExtResource("5_tmof4")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/Phones/Internet" unique_id=1365728264]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 110.0
+offset_bottom = 35.0
+text = "Better Internet"
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="Phone/PhoneCase/Phones/Internet" unique_id=526861363]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 110.0
+offset_bottom = 50.0
+theme_override_fonts/font = ExtResource("6_xciiq")
+theme_override_font_sizes/font_size = 10
+text = "Faster video loading"
+
+[node name="Price" type="Label" parent="Phone/PhoneCase/Phones/Internet" unique_id=84981182]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 12.0
+offset_right = 186.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(1, 0.8627451, 0, 1)
+theme_override_fonts/font = ExtResource("6_xciiq")
+theme_override_font_sizes/font_size = 10
+text = "Price: 1 DC"
+vertical_alignment = 1
+
+[node name="Purchase" type="Button" parent="Phone/PhoneCase/Phones/Internet" unique_id=154066101]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 12.0
+offset_right = 251.0
+offset_bottom = 43.0
+theme = ExtResource("5_tmof4")
+text = "Purchase"
+
+[node name="Crypto" type="Panel" parent="Phone/PhoneCase" unique_id=1097991749]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 293.0
+offset_bottom = 443.0
+theme = ExtResource("4_707eb")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/Crypto" unique_id=1723883011]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 5.0
+offset_right = 50.0
+offset_bottom = 28.0
+grow_horizontal = 2
+text = "Crypto Vallet"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Phone/PhoneCase/Crypto" unique_id=696915036]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 5.0
+offset_right = 281.0
+offset_bottom = 25.0
+text = "Close"
+
+[node name="ValletInfo" type="RichTextLabel" parent="Phone/PhoneCase/Crypto" unique_id=1845367305]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 45.0
+offset_right = 276.0
+offset_bottom = 180.0
+bbcode_enabled = true
+text = "[b]Vallet: 0.00 Doom Coins[/b]
+Earnings: 0.05 DC per Scroll"
+horizontal_alignment = 1
+
+[node name="FakeBook" type="Panel" parent="Phone/PhoneCase" unique_id=513966008]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 293.0
+offset_bottom = 443.0
+theme = ExtResource("4_707eb")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/FakeBook" unique_id=1034597659]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 5.0
+offset_right = 50.0
+offset_bottom = 28.0
+grow_horizontal = 2
+text = "FakeBook"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Phone/PhoneCase/FakeBook" unique_id=1738059937]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 5.0
+offset_right = 281.0
+offset_bottom = 25.0
+text = "Close"
+
+[node name="YoutubeLongs" type="Panel" parent="Phone/PhoneCase" unique_id=1070939576]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 293.0
+offset_bottom = 443.0
+theme = ExtResource("4_707eb")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/YoutubeLongs" unique_id=1843363331]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 5.0
+offset_right = 50.0
+offset_bottom = 28.0
+grow_horizontal = 2
+text = "Youtube Longs"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Phone/PhoneCase/YoutubeLongs" unique_id=1441058238]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 5.0
+offset_right = 281.0
+offset_bottom = 25.0
+text = "Close"
+
+[node name="InstantGram" type="Panel" parent="Phone/PhoneCase" unique_id=1687255468]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 293.0
+offset_bottom = 443.0
+theme = ExtResource("4_707eb")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/InstantGram" unique_id=2083614165]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 5.0
+offset_right = 50.0
+offset_bottom = 28.0
+grow_horizontal = 2
+text = "InstantGram"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Phone/PhoneCase/InstantGram" unique_id=602123926]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 5.0
+offset_right = 281.0
+offset_bottom = 25.0
+text = "Close"
+
+[node name="TikTak" type="Panel" parent="Phone/PhoneCase" unique_id=121892706]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 293.0
+offset_bottom = 443.0
+theme = ExtResource("4_707eb")
+
+[node name="Name" type="Label" parent="Phone/PhoneCase/TikTak" unique_id=1292493359]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 5.0
+offset_right = 50.0
+offset_bottom = 28.0
+grow_horizontal = 2
+text = "TikTak"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="Phone/PhoneCase/TikTak" unique_id=332494158]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 5.0
+offset_right = 281.0
+offset_bottom = 25.0
+text = "Close"
+
+[node name="VideoContainer" type="Control" parent="Phone/PhoneCase" unique_id=878081841]
+visible = false
+clip_contents = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -143.0
+offset_top = -403.0
+offset_right = 143.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VideoCurrent" type="VideoStreamPlayer" parent="Phone/PhoneCase/VideoContainer" unique_id=2034266218]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VideoNext" type="VideoStreamPlayer" parent="Phone/PhoneCase/VideoContainer" unique_id=157906540]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameMenu" type="Control" parent="." unique_id=2009760068]
+process_mode = 3
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_oba1v")
+
+[node name="PauseMenu" type="Control" parent="GameMenu" unique_id=268330066]
+process_mode = 2
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BlurScreen" type="ColorRect" parent="GameMenu/PauseMenu" unique_id=703424714]
+material = SubResource("ShaderMaterial_oba1v")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="Panel" parent="GameMenu/PauseMenu" unique_id=1384374692]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -140.0
+offset_right = 90.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Return" type="Button" parent="GameMenu/PauseMenu/MainPanel" unique_id=662187018]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 170.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 22
+text = "Return"
+
+[node name="QuitToTitle" type="Button" parent="GameMenu/PauseMenu/MainPanel" unique_id=1276019910]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 180.0
+offset_right = 170.0
+offset_bottom = 220.0
+theme_override_font_sizes/font_size = 22
+text = "Quit to Title"
+
+[node name="QuitToDesktop" type="Button" parent="GameMenu/PauseMenu/MainPanel" unique_id=1431366671]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 230.0
+offset_right = 170.0
+offset_bottom = 270.0
+theme_override_font_sizes/font_size = 22
+text = "Quit to Desktop"
+
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/AppStore" to="." method="_on_app_opened" binds= ["APPS"]]
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/PhoneStore" to="." method="_on_app_opened" binds= ["PHONES"]]
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/CryptoVallet" to="." method="_on_app_opened" binds= ["CRYPTO"]]
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/FakeBook" to="." method="_on_app_opened" binds= ["FB"]]
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/LockedFB" to="." method="play_audio" binds= ["denied"]]
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/YoutubeLongs" to="." method="_on_app_opened" binds= ["YT"]]
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/LockedYT" to="." method="play_audio" binds= ["denied"]]
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/InstantGram" to="." method="_on_app_opened" binds= ["IG"]]
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/LockedIG" to="." method="play_audio" binds= ["denied"]]
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/TikTak" to="." method="_on_app_opened" binds= ["TT"]]
+[connection signal="pressed" from="Phone/PhoneCase/PhoneDisplay/LockedTT" to="." method="play_audio" binds= ["denied"]]
+[connection signal="pressed" from="Phone/PhoneCase/Apps/Close" to="." method="_on_app_closed" binds= ["APPS"]]
+[connection signal="pressed" from="Phone/PhoneCase/Apps/FB/PurchaseFB" to="." method="buy_app" binds= ["FB", 0.0]]
+[connection signal="pressed" from="Phone/PhoneCase/Apps/YT/PurchaseYT" to="." method="buy_app" binds= ["YT", 1.0]]
+[connection signal="pressed" from="Phone/PhoneCase/Apps/IG/PurchaseIG" to="." method="buy_app" binds= ["IG", 5.0]]
+[connection signal="pressed" from="Phone/PhoneCase/Apps/TT/PurchaseTT" to="." method="buy_app" binds= ["TT", 20.0]]
+[connection signal="pressed" from="Phone/PhoneCase/Phones/Close" to="." method="_on_app_closed" binds= ["PHONES"]]
+[connection signal="pressed" from="Phone/PhoneCase/Phones/Internet/Purchase" to="." method="upgrade_internet_speed" binds= [1.0]]
+[connection signal="pressed" from="Phone/PhoneCase/Crypto/Close" to="." method="_on_app_closed" binds= ["CRYPTO"]]
+[connection signal="pressed" from="Phone/PhoneCase/FakeBook/Close" to="." method="_on_app_closed" binds= ["FB"]]
+[connection signal="pressed" from="Phone/PhoneCase/YoutubeLongs/Close" to="." method="_on_app_closed" binds= ["YT"]]
+[connection signal="pressed" from="Phone/PhoneCase/InstantGram/Close" to="." method="_on_app_closed" binds= ["IG"]]
+[connection signal="pressed" from="Phone/PhoneCase/TikTak/Close" to="." method="_on_app_closed" binds= ["TT"]]
+[connection signal="finished" from="Phone/PhoneCase/VideoContainer/VideoCurrent" to="." method="_on_video_current_finished"]
+[connection signal="pressed" from="GameMenu/PauseMenu/MainPanel/Return" to="." method="unpause"]
+[connection signal="pressed" from="GameMenu/PauseMenu/MainPanel/QuitToTitle" to="." method="_quit_to_title"]
+[connection signal="pressed" from="GameMenu/PauseMenu/MainPanel/QuitToDesktop" to="." method="_quit_to_desktop"]
